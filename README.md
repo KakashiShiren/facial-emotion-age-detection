@@ -28,6 +28,7 @@ facial-emotion-age-detection/
 > **Note:** The UTKFace dataset (~125 MB zip) is NOT included in this repo due to size.  
 > Download it from: https://susanqq.github.io/UTKFace/  
 > Extract to `~/Downloads/archive/UTKFace/` before running the notebook.
+> > 📥 **Download the model:** [age_detection_model.h5](https://github.com/KakashiShiren/facial-emotion-age-detection/releases/download/v1.0/age_detection_model.h5)
 
 ---
 
