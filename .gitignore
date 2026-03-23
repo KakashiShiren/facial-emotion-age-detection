@@ -1,0 +1,24 @@
+# Dataset - too large for GitHub
+*.zip
+UTKFace/
+archive/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+__pycache__/
+
+# Python
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large model files (optional - remove this line if you want to track the .h5)
+# *.h5
