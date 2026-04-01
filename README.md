@@ -1,140 +1,129 @@
 # Real-Time Facial Emotion and Age Detection
 
-A deep learning system that detects **facial emotions** and **estimates age** in real-time using CNNs, OpenCV, and DeepFace — built as part of a research project at Clark University.
+This project estimates facial age with a custom CNN and detects facial emotion in real time with DeepFace and OpenCV.
 
-## 📌 Overview
+## Overview
 
-This project combines two computer vision tasks into a single real-time pipeline:
+- Age estimation uses a CNN trained on the UTKFace dataset as a regression task.
+- Emotion detection uses DeepFace to classify emotions from each detected face.
+- A webcam pipeline overlays both predictions on live video frames.
 
-- **Age Estimation** — CNN trained on the UTKFace dataset (MAE regression)
-- **Emotion Detection** — DeepFace library classifying 7 emotions: Happy, Sad, Angry, Surprised, Fearful, Disgusted, Neutral
+## Project Structure
 
-The system processes live webcam input and overlays age + emotion predictions on detected faces in real time.
-
----
-
-## 🗂️ Project Structure
-
-```
-facial-emotion-age-detection/
-│
-├── age_detection_model.h5       # Trained CNN model for age estimation
-├── notebook.ipynb               # Full training + real-time inference notebook
-├── README.md
-├── requirements.txt
-└── .gitignore
+```text
+Facial_AgeEmotionDetection/
+|-- facial_age.py              # Script entry point for training and live inference
+|-- Untitled1.ipynb            # Original notebook used during development
+|-- age_detection_model.h5     # Trained age model
+|-- requirements.txt
+|-- README.md
 ```
 
 > **Note:** The UTKFace dataset (~125 MB zip) is NOT included in this repo due to size.  
 > Download it from: https://susanqq.github.io/UTKFace/  
-> Extract to `~/Downloads/archive/UTKFace/` before running the notebook.
-> > 📥 **Download the model:** [age_detection_model.h5](https://github.com/KakashiShiren/facial-emotion-age-detection/releases/download/v1.0/age_detection_model.h5)
+> Extract it locally before training.  
+> Download the pretrained model here: [age_detection_model.h5](https://github.com/KakashiShiren/facial-emotion-age-detection/releases/download/v1.0/age_detection_model.h5)
 
----
+## Installation
 
-## 🧠 Model Architecture
+Requirements:
 
-### Age Estimation (Custom CNN)
-- Input: 128×128 RGB images
-- 4 × Conv2D blocks with BatchNorm, MaxPooling, and Dropout
-- 2 × Dense layers (256 → 128 units, ReLU)
-- Output: Single neuron (linear activation) for regression
-- Loss: Mean Absolute Error (MAE)
-- Optimizer: Adam (lr=0.001)
-
-### Emotion Detection
-- Library: [DeepFace](https://github.com/serengil/deepface)
-- Backend: OpenCV face detector
-- Output: 7 emotion classes
-
----
-
-## 📦 Installation
-
-### Prerequisites
 - Python 3.8+
-- Webcam (for real-time detection)
+- A working webcam for live detection
 
-### Setup
+Install dependencies:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/facial-emotion-age-detection.git
-cd facial-emotion-age-detection
-
 pip install -r requirements.txt
 ```
 
----
+## Usage
 
-## 🚀 Usage
+### Train the age model
 
-### 1. Train the Age Model
-Open `notebook.ipynb` and run all cells in **Cell 0**. Make sure the UTKFace dataset is available at:
-```
-~/Downloads/archive/UTKFace/
-```
-This will train the CNN and save `age_detection_model.h5`.
+Extract the UTKFace dataset and then run:
 
-### 2. Run Real-Time Detection
-Run **Cell 1** in the notebook, or use the function directly:
-
-```python
-from notebook import detect_age_and_emotion_live
-detect_age_and_emotion_live()
+```bash
+python facial_age.py train --dataset-path "C:\path\to\UTKFace"
 ```
 
-Press **`q`** to quit the webcam window.
+If you place the dataset at `~/Downloads/archive/UTKFace`, the default path will work without extra arguments.
 
----
+Optional flags:
 
-## 📊 Datasets
+- `--epochs 10`
+- `--batch-size 32`
+- `--model-output custom_model.h5`
 
-| Dataset | Purpose | Size | Source |
-|--------|---------|------|--------|
-| UTKFace | Age estimation | 20,000+ images | [Link](https://susanqq.github.io/UTKFace/) |
-| FER-2013 | Emotion reference | 35,887 images | [Kaggle](https://www.kaggle.com/c/challenges-in-representation-learning-facial-expression-recognition-challenge) |
+### Run live age and emotion detection
 
-> Only UTKFace is used in training. FER-2013 is referenced in the research paper.
+Use the saved model:
 
----
+```bash
+python facial_age.py run --model-path age_detection_model.h5
+```
 
-## 📈 Results
+If your webcam is not detected automatically, specify it explicitly:
 
-- **Age Model** performs best on subjects aged 20–50
-- Larger errors observed for children (<10) and elderly (>60) — consistent with class imbalance in UTKFace
-- **Emotion Detection** most accurately identifies Neutral and Happy expressions
-- Real-time system runs at interactive frame rates via OpenCV + webcam
+```bash
+python facial_age.py run --camera-index 1
+```
 
----
+Press `q` to close the webcam window.
 
-## 🛠️ Tech Stack
+## GitHub Pages
 
-| Tool | Purpose |
-|------|---------|
-| TensorFlow / Keras | CNN model training |
-| OpenCV | Face detection + video capture |
-| DeepFace | Emotion classification |
-| NumPy / Matplotlib | Data processing + visualization |
-| Scikit-learn | Train/test split, metrics |
+This repository now includes a static project site in `docs/` plus a GitHub Actions workflow at `.github/workflows/deploy-pages.yml`.
 
----
+After you push to `main`, enable Pages in the repository settings:
 
-## 📄 Research Paper
+1. Open GitHub repository settings.
+2. Go to `Pages`.
+3. Set the source to `GitHub Actions`.
 
-This project is documented in the accompanying research paper:  
-**"Real-Time Facial Emotion and Age Detection from Facial Expressions"**  
-Tarun Reddy Myaka & Zorif Tahasildar — Clark University, 2024
+Your project site will then publish at:
 
----
+```text
+https://kakashishiren.github.io/facial-emotion-age-detection/
+```
 
-## ⚠️ Limitations
+Important: GitHub Pages can host the project website and documentation, but it cannot run the Python webcam app itself. The live age and emotion detection pipeline still runs locally with `python facial_age.py run`.
 
-- Accuracy drops under poor lighting or occluded faces
-- Age estimation is less reliable at age extremes due to dataset imbalance
-- Real-time performance depends on available CPU/GPU
+## Model Summary
 
----
+### Age Estimation
 
-## 📝 License
+- Input size: `128x128` RGB
+- Four convolution blocks with batch normalization, max pooling, and dropout
+- Dense head with 256 and 128 hidden units
+- Output: one linear neuron for age regression
+- Loss: mean absolute error
 
-This project is for academic and educational purposes.
+### Emotion Detection
+
+- Library: [DeepFace](https://github.com/serengil/deepface)
+- Face detection backend: OpenCV Haar cascade
+- Output: dominant emotion per detected face
+
+## Dataset Notes
+
+- UTKFace is used for age-model training.
+- FER-2013 is referenced in the paper, but is not required to run this repository.
+- Large datasets and archives are intentionally excluded from source control.
+
+## Known Limitations
+
+- Age predictions are less reliable for very young and older faces.
+- Accuracy drops with poor lighting, occlusion, or extreme head pose.
+- Real-time performance depends on local CPU/GPU capability.
+
+## Research Materials
+
+The repository also includes the related project paper and presentation:
+
+- `Research_Project_Paper.pdf`
+- `Final_PPT.pptx`
+
+## License
+
+This project is intended for academic and educational use.

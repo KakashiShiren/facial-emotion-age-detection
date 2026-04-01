@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facial Age + Emotion Detection</title>
+    <meta
+      name="description"
+      content="Project site for a real-time facial age and emotion detection pipeline built with TensorFlow, OpenCV, and DeepFace."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top">Facial AgeEmotionDetection</a>
+        <nav class="topnav">
+          <a href="#overview">Overview</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#run">Run It</a>
+          <a href="#limits">Limits</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero reveal">
+          <div class="hero-copy">
+            <p class="eyebrow">Clark University research project</p>
+            <h1>Real-time facial age and emotion detection, presented as a clean project site on GitHub Pages.</h1>
+            <p class="lede">
+              The live webcam app still runs locally in Python. This Pages site is the public-facing
+              documentation, architecture summary, and quickstart for the project.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="button button-primary"
+                href="https://github.com/KakashiShiren/facial-emotion-age-detection"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View Repository
+              </a>
+              <a
+                class="button button-secondary"
+                href="https://github.com/KakashiShiren/facial-emotion-age-detection/blob/main/Research_Project_Paper.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Read Paper
+              </a>
+            </div>
+            <ul class="hero-metrics">
+              <li>
+                <span class="metric-label">Age model</span>
+                <strong>Custom CNN</strong>
+              </li>
+              <li>
+                <span class="metric-label">Emotion model</span>
+                <strong>DeepFace</strong>
+              </li>
+              <li>
+                <span class="metric-label">Input mode</span>
+                <strong>Live webcam</strong>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="hero-panel">
+            <div class="panel-glow"></div>
+            <div class="panel-card">
+              <p class="panel-label">Deployment note</p>
+              <h2>GitHub Pages hosts the project website, not the Python inference runtime.</h2>
+              <p>
+                For a true online demo, the model would need a browser-based conversion or a hosted backend.
+                For now, this site explains the pipeline and points users to the local app.
+              </p>
+              <div class="stack-list">
+                <span>TensorFlow / Keras</span>
+                <span>OpenCV</span>
+                <span>DeepFace</span>
+                <span>GitHub Actions</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section id="overview" class="section reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Overview</p>
+            <h2>Two computer vision tasks, one lightweight workflow.</h2>
+          </div>
+          <div class="grid-three">
+            <article class="card">
+              <h3>Age estimation</h3>
+              <p>
+                A regression CNN trained on UTKFace predicts a single age value from a 128x128 RGB face crop.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Emotion recognition</h3>
+              <p>
+                DeepFace classifies the dominant facial emotion from each detected face using an OpenCV-based pipeline.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Live overlay</h3>
+              <p>
+                OpenCV captures webcam frames, detects faces, and draws age and emotion labels in real time.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="workflow" class="section reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Workflow</p>
+            <h2>From dataset to webcam inference.</h2>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-step">01</span>
+              <div>
+                <h3>Prepare UTKFace</h3>
+                <p>Extract the dataset locally and point the training script at the image folder.</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-step">02</span>
+              <div>
+                <h3>Train the age model</h3>
+                <p>The project trains a CNN with augmentation and saves the result as <code>age_detection_model.h5</code>.</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-step">03</span>
+              <div>
+                <h3>Run live detection</h3>
+                <p>The Python script opens the webcam, estimates age, runs emotion analysis, and overlays the predictions.</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-step">04</span>
+              <div>
+                <h3>Publish the project site</h3>
+                <p>GitHub Actions deploys this <code>docs/</code> site automatically to GitHub Pages on every push to <code>main</code>.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="run" class="section reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Quickstart</p>
+            <h2>Commands for local training and inference.</h2>
+          </div>
+          <div class="command-grid">
+            <article class="command-card">
+              <p class="command-label">Train</p>
+              <button class="copy-button" data-copy='python facial_age.py train --dataset-path "C:\path\to\UTKFace"'>
+                Copy
+              </button>
+              <pre><code>python facial_age.py train --dataset-path "C:\path\to\UTKFace"</code></pre>
+            </article>
+            <article class="command-card">
+              <p class="command-label">Run webcam detection</p>
+              <button class="copy-button" data-copy="python facial_age.py run --model-path age_detection_model.h5">
+                Copy
+              </button>
+              <pre><code>python facial_age.py run --model-path age_detection_model.h5</code></pre>
+            </article>
+            <article class="command-card">
+              <p class="command-label">Use a specific webcam</p>
+              <button class="copy-button" data-copy="python facial_age.py run --camera-index 1">
+                Copy
+              </button>
+              <pre><code>python facial_age.py run --camera-index 1</code></pre>
+            </article>
+          </div>
+        </section>
+
+        <section id="limits" class="section reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Limits</p>
+            <h2>What this deployment can and cannot do.</h2>
+          </div>
+          <div class="split-panel">
+            <article class="notice-card notice-yes">
+              <h3>What GitHub Pages is good for</h3>
+              <p>
+                Hosting the project story, setup steps, paper links, architecture notes, screenshots, and demo media.
+              </p>
+            </article>
+            <article class="notice-card notice-no">
+              <h3>What GitHub Pages cannot run</h3>
+              <p>
+                The current Python webcam application, TensorFlow backend, or DeepFace inference pipeline on a server.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Facial AgeEmotionDetection</p>
+        <a href="https://github.com/KakashiShiren/facial-emotion-age-detection" target="_blank" rel="noreferrer">
+          github.com/KakashiShiren/facial-emotion-age-detection
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>
